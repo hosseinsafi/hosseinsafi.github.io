@@ -2,51 +2,74 @@
 layout: default
 title:
 description: >-
-  Telecoms strategy and techno-economic analysis across 5G/6G, non-terrestrial
-  networks, optical wireless, and AI-enabled network architectures.
+  AI in telecoms, innovation management and network economics across 5G, 6G,
+  satellite and optical wireless networks. Explore interactive simulations.
 ---
 
 <section class="hero">
+  <svg class="signal" aria-hidden="true" viewBox="0 0 360 280" fill="none">
+    <defs>
+      <linearGradient id="signal-ink">
+        <stop stop-color="currentColor" stop-opacity="0"/>
+        <stop offset=".42" stop-color="currentColor"/>
+        <stop offset=".76" stop-color="currentColor"/>
+        <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g stroke="url(#signal-ink)" stroke-width="1.15">
+      {% for i in (0..31) %}
+      <path d="M0 {{ i | times: 2 | plus: 118 }} C115 {{ i | times: -7 | plus: 315 }} 215 {{ i | times: 10 | minus: 129 }} 360 {{ i | times: -3 | plus: 200 }}"/>
+      {% endfor %}
+    </g>
+  </svg>
   <p class="eyebrow">Senior Analyst, Real Wireless · Cambridge, UK</p>
   <h1>Hossein Safi</h1>
-  <p class="hero-lede">Telecoms strategy and techno-economic analysis across 5G/6G, non-terrestrial networks, optical wireless, and AI-enabled networks. Previously a Research Associate at the University of Cambridge.</p>
+  <p class="hero-lede">I study how network design affects performance, energy use and cost. My current work spans 6G and cloud infrastructure, and I&rsquo;m exploring how AI could help operate mobile networks. Previously, I was a Research Associate at the University of Cambridge.</p>
   <p class="hero-links">
-    <a href="https://calendar.app.google/G5mBLu5Wmue2BrTTA" target="_blank" rel="noopener">Book an introductory call</a>
+    <a href="{{ '/lab/' | relative_url }}">Explore Simulation Lab</a>
+    <a href="https://calendar.app.google/G5mBLu5Wmue2BrTTA" target="_blank" rel="noopener">Book a 30-minute call</a>
+  </p>
+  <p class="social">
     <a href="https://www.linkedin.com/in/hossein-safi-66674680/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://scholar.google.com/citations?user=G-j2JCAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
   </p>
 </section>
 
+<section id="simulations">
+  <div class="line"><h2>Simulation Lab</h2><a href="{{ '/lab/' | relative_url }}">Explore the lab &rarr;</a></div>
+  {% include simulations.html %}
+</section>
+
 <section class="ask" aria-label="About Hossein Safi">
-  <div class="ask-tabs" role="tablist" aria-label="Choose a question">
-    <button class="ask-tab" type="button" role="tab" id="tab-who" aria-controls="panel-who" aria-selected="true" data-q="Who is Hossein Safi?">Who is he?</button>
-    <button class="ask-tab" type="button" role="tab" id="tab-what" aria-controls="panel-what" aria-selected="false" data-q="What does he work on?">What does he work on?</button>
-    <button class="ask-tab" type="button" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="false" data-q="What's new?">What's new?</button>
+  <div class="ask-tabs" hidden role="tablist" aria-label="Profile, expertise and updates">
+    <button class="ask-tab" type="button" role="tab" id="tab-who" aria-controls="panel-who" aria-selected="true">Profile</button>
+    <button class="ask-tab" type="button" role="tab" id="tab-what" aria-controls="panel-what" aria-selected="false">Expertise</button>
+    <button class="ask-tab" type="button" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="false">Latest updates</button>
   </div>
 
-  <p class="ask-query" id="askQuery" aria-live="polite"><span id="askQueryText"></span><span class="ask-cursor" aria-hidden="true"></span></p>
-
-  <div class="ask-panel" id="panel-who" role="tabpanel" aria-labelledby="tab-who">
+  <div class="ask-panel" id="panel-who" tabindex="0" role="tabpanel" aria-labelledby="tab-who">
     <ul class="brief-list">
-      <li><span class="brief-key">Role</span>Senior Analyst at Real Wireless, Cambridge, UK, since April 2026</li>
-      <li><span class="brief-key">Background</span>PhD in Telecommunications Engineering · MIEEE · AFHEA · UK Global Talent</li>
-      <li><span class="brief-key">Previously</span>Research Associate at Cambridge and Strathclyde; earlier roles at the IoT Innovation Centre, Teyf, and UBC &mdash; full history under <a href="#experience">Experience</a></li>
-      <li><span class="brief-key">Domains</span>5G/6G, non-terrestrial &amp; satellite, optical wireless, AI-enabled networks, spectrum &amp; regulation</li>
+      <li><span class="brief-key">Role</span><span>Senior Analyst at Real Wireless, Cambridge, UK, since April 2026</span></li>
+      <li><span class="brief-key">Background</span><span>PhD in Telecommunications Engineering · MIEEE · AFHEA · UK Global Talent</span></li>
+      <li><span class="brief-key">Previously</span><span>Research Associate at Cambridge and Strathclyde; earlier roles at the IoT Innovation Centre, Teyf, and UBC. See <a href="#experience">Experience</a></span></li>
+      <li><span class="brief-key">Current interests</span><span>AI for network operations and the trade-offs between terrestrial and satellite connectivity.</span></li>
     </ul>
-    <p class="ask-summary">Works where technical evidence has to become a decision: investment cases, regulatory positions, and market models for operators, regulators, and investors.</p>
+    <p class="ask-summary">I help operators, regulators and investors use technical evidence to assess investments, shape regulatory policy and forecast demand.</p>
   </div>
 
-  <div class="ask-panel" id="panel-what" role="tabpanel" aria-labelledby="tab-what" hidden>
+  <div class="ask-panel" id="panel-what" tabindex="0" role="tabpanel" aria-labelledby="tab-what">
     <ul class="brief-list">
-      <li><span class="brief-key">Market sizing</span>Demand models for mobile, IoT, NTN, and digital infrastructure; segmentation and adoption scenarios</li>
-      <li><span class="brief-key">Regulatory advisory</span>Spectrum licensing strategy, pricing and valuation, 5G and IoT regulatory frameworks</li>
-      <li><span class="brief-key">Techno-economics</span>Cost&ndash;benefit, risk, and scenario analysis for network architectures and rollouts</li>
-      <li><span class="brief-key">Delivery</span>Workshops and briefings across industry, government, and academia; contributions to REASON, TITAN, SUSTAIN-6G, and EURO-3C</li>
+      <li><span class="brief-key">AI in telecoms</span><span>AI agents for network operations, AI-RAN and the cost of running AI at the network edge</span></li>
+      <li><span class="brief-key">Innovation management</span><span>Technology roadmaps, research partnerships and criteria for moving from trials to deployment</span></li>
+      <li><span class="brief-key">Market sizing</span><span>Demand models for mobile, IoT, NTN, and digital infrastructure; segmentation and adoption scenarios</span></li>
+      <li><span class="brief-key">Regulatory advisory</span><span>Spectrum licensing strategy, pricing and valuation, 5G and IoT regulatory frameworks</span></li>
+      <li><span class="brief-key">Techno-economics</span><span>Cost&ndash;benefit, risk, and scenario analysis for network architectures and rollouts</span></li>
+      <li><span class="brief-key">Delivery</span><span>Workshops and briefings across industry, government, and academia; contributions to REASON, TITAN, SUSTAIN-6G, and EURO-3C</span></li>
     </ul>
-    <p class="ask-summary">See <a href="#work">Work</a> below for the named programmes behind this.</p>
+    <p class="ask-summary">Explore my <a href="#programmes">selected programmes</a>.</p>
   </div>
 
-  <div class="ask-panel" id="panel-new" role="tabpanel" aria-labelledby="tab-new" hidden>
+  <div class="ask-panel" id="panel-new" tabindex="0" role="tabpanel" aria-labelledby="tab-new">
     {% if site.posts.size > 0 %}
     <ul class="update-list">
       {% for post in site.posts limit:3 %}
@@ -58,47 +81,45 @@ description: >-
     </ul>
     <p class="ask-summary"><a href="{{ '/updates/' | relative_url }}">All updates</a></p>
     {% else %}
-    <p class="ask-summary">No updates yet &mdash; check back soon.</p>
+    <p class="ask-summary">No updates yet. Check back soon.</p>
     {% endif %}
   </div>
 </section>
 
 <section id="work">
   <h2>Work</h2>
-  <div class="practice">
-    <p><strong>Market sizing &amp; forecasting.</strong> Demand modelling for mobile, IoT, NTN, and digital infrastructure. Segmentation, TAM/SAM/SOM, adoption scenarios, and sensitivity analysis. Market segmentation and growth forecasting for a national IoT ecosystem, IoT Innovation Centre.</p>
-    <p><strong>Regulatory &amp; policy advisory.</strong> Spectrum licensing strategy, pricing, and valuation support; 5G and IoT regulatory frameworks and licensing design; tender and compliance support for public-sector clients and regulators. Co-developed a 5G spectrum pricing and valuation model, Teyf.</p>
-    <p><strong>Techno-economic &amp; investment cases.</strong> Cost&ndash;benefit and risk analysis for network architectures and rollouts; benchmarking and scenario planning across technology options. End-to-end link-budget, performance, and cost models for non-terrestrial connectivity, University of Cambridge.</p>
-    <p><strong>Programme delivery &amp; stakeholder engagement.</strong> Workshops and briefings with industry, government, and academia; project scoping, governance support, and knowledge transfer.</p>
+  <p class="work-lead">What would make a new network technology worth deploying? I use network models and evidence from research projects to explore how the answer changes with demand, energy prices and the quality of service people need.</p>
+  <div class="work-row">
+    <h3>Artificial intelligence in telecoms</h3>
+    <p>I&rsquo;m exploring when an AI agent can make better network decisions than a simple rule. In my <a href="{{ '/lab/agent/' | relative_url }}">network simulation</a>, you can change the price of electricity or take a site offline and see how much traffic each approach serves.</p>
   </div>
-
-  <h3>Selected programmes</h3>
-  <ul class="programme-list">
-    <li>
-      <p class="programme-title">REASON <span class="programme-meta">UKRI 6G flagship</span></p>
-      <p>Led integration of optical wireless into a multi-access framework within the REASON architecture; supported strategy, governance, and standards-aligned documentation for a multi-partner programme of operators, vendors, and universities.</p>
-    </li>
-    <li>
-      <p class="programme-title">TITAN <span class="programme-meta">EPSRC flagship</span></p>
-      <p>Interim project manager across a multidisciplinary consortium; developed and led an industry&ndash;academic strategy session on future connectivity frameworks; co-chaired a thematic workshop at IEEE INFOCOM.</p>
-    </li>
-    <li>
-      <p class="programme-title">SUSTAIN-6G <span class="programme-meta">SNS JU lighthouse project</span></p>
-      <p>Contributing to SE-to-SINR mapping and network dimensioning / energy-efficiency workstreams on this sustainable-6G lighthouse project, since April 2026.</p>
-    </li>
-    <li>
-      <p class="programme-title">EURO-3C <span class="programme-meta">Horizon Europe</span></p>
-      <p>Leading task T6.6, evaluation and validation methodology design in WP6, on this project building a federated, sovereign pan-European Telco-Edge-Cloud infrastructure, since September 2026.</p>
-    </li>
-  </ul>
+  <div class="work-row">
+    <h3>Innovation management</h3>
+    <p>In collaborative research, I help teams decide what to test and how to judge the results. In EURO-3C, I lead the work on how to evaluate cloud and edge services. In SUSTAIN-6G, I model how much computing capacity 6G networks may need and what that means for energy use.</p>
+  </div>
+  <div class="work-row">
+    <h3>Techno-economic analysis (TEA)</h3>
+    <p>At Cambridge, I modelled the performance and cost of satellite links for non-terrestrial networks (NTN). My earlier work on IoT demand forecasts and 5G spectrum valuation still shapes how I test those models. I look for the assumptions about demand, coverage or cost that could change an investment decision.</p>
+  </div>
+  <details id="programmes">
+    <summary>Selected research programmes</summary>
+    <ul class="programme-list">
+      <li><p class="programme-title">EURO-3C <span class="programme-meta">Horizon Europe</span></p><p>I lead Task 6.6, developing the evaluation and validation methodology for services across telecom, edge and cloud infrastructure.</p></li>
+      <li><p class="programme-title">SUSTAIN-6G <span class="programme-meta">SNS JU</span></p><p>I work on the relationship between radio signal quality and spectral efficiency, and how network design affects computing and energy requirements.</p></li>
+      <li><p class="programme-title">REASON <span class="programme-meta">UKRI</span></p><p>I led the integration of optical wireless links into a 6G architecture that combines several access technologies.</p></li>
+      <li><p class="programme-title">TITAN <span class="programme-meta">EPSRC</span></p><p>As interim project manager, I brought industry and academic partners together to discuss future connectivity. I also co-chaired a workshop at IEEE INFOCOM.</p></li>
+    </ul>
+  </details>
 </section>
+
+
 
 <section id="experience">
   <h2>Experience</h2>
   <div class="role-list">
 
     <div class="role">
-      <div class="role-date">Apr 2026&ndash;<br>present</div>
+      <div class="role-date">Apr 2026 &ndash; present</div>
       <div class="role-body">
         <p class="role-org">Real Wireless</p>
         <p class="role-title">Senior Analyst</p>
@@ -110,7 +131,7 @@ description: >-
     </div>
 
     <div class="role">
-      <div class="role-date">Apr 2024&ndash;<br>Mar 2026</div>
+      <div class="role-date">Apr 2024 &ndash; Mar 2026</div>
       <div class="role-body">
         <p class="role-org">University of Cambridge</p>
         <p class="role-title">Post-Doctoral Research Associate</p>
@@ -122,7 +143,7 @@ description: >-
     </div>
 
     <div class="role">
-      <div class="role-date">Oct 2023&ndash;<br>Mar 2024</div>
+      <div class="role-date">Oct 2023 &ndash; Mar 2024</div>
       <div class="role-body">
         <p class="role-org">University of Strathclyde</p>
         <p class="role-title">Post-Doctoral Research Associate</p>
@@ -134,7 +155,7 @@ description: >-
     </div>
 
     <div class="role">
-      <div class="role-date">Jul 2021&ndash;<br>Apr 2023</div>
+      <div class="role-date">Jul 2021 &ndash; Apr 2023</div>
       <div class="role-body">
         <p class="role-org">IoT Innovation Centre</p>
         <p class="role-title">Technical Ecosystem Lead</p>
@@ -146,7 +167,7 @@ description: >-
     </div>
 
     <div class="role">
-      <div class="role-date">Apr 2020&ndash;<br>Jun 2021</div>
+      <div class="role-date">Apr 2020 &ndash; Jun 2021</div>
       <div class="role-body">
         <p class="role-org">Teyf Research &amp; Consulting Group</p>
         <p class="role-title">Senior Analyst</p>
@@ -158,7 +179,7 @@ description: >-
     </div>
 
     <div class="role">
-      <div class="role-date">Jan&ndash;Aug<br>2019</div>
+      <div class="role-date">Jan&ndash;Aug 2019</div>
       <div class="role-body">
         <p class="role-org">University of British Columbia</p>
         <p class="role-title">Visiting Researcher</p>
@@ -175,7 +196,7 @@ description: >-
   <h2>Contact</h2>
   <p>Available for selective consulting engagements, advisory roles, and research collaborations across the TMT sector. A 30-minute introductory call is the best starting point.</p>
   <ul class="contact-list">
-    <li><span>Email</span><button id="emailBtn" type="button">Copy address</button></li>
+    <li><span>Email</span><button id="emailBtn" aria-live="polite" type="button">Copy address</button></li>
     <li><span>Call</span><a href="https://calendar.app.google/G5mBLu5Wmue2BrTTA" target="_blank" rel="noopener">Book 30 minutes</a></li>
     <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/hossein-safi-66674680/" target="_blank" rel="noopener">hossein-safi</a></li>
     <li><span>Real Wireless</span><a href="https://real-wireless.com/experts/hossein-safi/" target="_blank" rel="noopener">Expert profile</a></li>

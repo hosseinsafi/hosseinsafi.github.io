@@ -1,0 +1,62 @@
+---
+layout: default
+title: AI agents in telecoms
+permalink: /lab/agent/
+description: Compare static, rule-based and agent control of a three-site mobile network.
+---
+<section class="experiment">
+  <a href="{{ '/lab/' | relative_url }}">&larr; Simulation Lab</a>
+  <h1>AI agents in telecoms</h1>
+  <p class="intro">Can a network use less electricity without dropping traffic? Compare three ways to control the same three sites over 24 hours.</p>
+  <noscript>Enable JavaScript to run this local simulation.</noscript>
+  <form id="controls">
+    <label>Event from 17:00 to 21:00
+      <select id="event">
+        <option value="crowd">Hotspot at site B</option>
+        <option value="outage">Site B outage</option>
+        <option value="surge">Network-wide traffic surge</option>
+        <option value="loss">Reduced coverage at B</option>
+        <option value="price">Electricity price spike</option>
+        <option value="none">No disruption</option>
+      </select>
+    </label>
+    <label>Agent priority
+      <select id="penalty">
+        <option value="0.2">Protect service</option>
+        <option value="0.04" selected>Balance cost and service</option>
+        <option value="0.006">Minimise spending</option>
+      </select>
+    </label>
+    <label>Traffic demand <output id="loadValue" for="load"></output>
+      <input id="load" type="range" min="50" max="180" step="5" value="100">
+    </label>
+    <label>Electricity price <output id="priceValue" for="price"></output>
+      <input id="price" type="range" min="10" max="80" step="5" value="25">
+    </label>
+  </form>
+  <div class="line"><h2>Daily results</h2><button type="button" id="reset">Reset scenario</button></div>
+  <div class="tablebox" tabindex="0" role="region" aria-label="Scrollable comparison of daily results">
+    <table><thead><tr><th>Controller</th><th>Mean Mbps</th><th>Demand served</th><th>kWh</th><th>Electricity</th><th>Hours below target</th></tr></thead>
+    <tbody id="results"></tbody></table>
+  </div>
+  <p class="note">The target is to serve at least 95% of total demand each hour. Electricity excludes other operating costs.</p>
+  <h2>Traffic through the day</h2>
+  <div class="legend"><span>Demand</span><span>Static</span><span>Threshold rules</span><span>Utility agent</span></div>
+  <svg id="graph" viewBox="0 0 700 250" role="img" aria-label="Hourly demand and traffic served in Mbps. Use the time slider to inspect values."></svg>
+  <p class="note">Traffic in Mbps. Shading marks the event window. Lines overlap when controllers serve the same traffic.</p>
+  <label class="scrub">Inspect the agent at <output id="clock" for="hour"></output>
+    <input id="hour" type="range" min="0" max="23" value="18">
+  </label>
+  <p id="hourly"></p>
+  <div id="modes"></div>
+  <p id="reason" aria-live="polite"></p>
+  <details><summary>How the model works</summary>
+    <p>Each hour uses synthetic demand at three sites in a line. Site A requests 72% and C requests 85% of B's baseline, rounded after scaling. The hotspot adds 80 Mbps at B. The surge increases all loads by 45%. Coverage loss reduces B's capacity by 45%. An outage removes B's capacity and power draw. The price shock quadruples the tariff.</p>
+    <p>Eco, normal and boost provide 60, 100 and 140 Mbps at 0.55, 0.85 and 1.35 kW respectively. All policies serve local traffic first. Up to 40% of each site's demand can move to immediate neighbours with spare capacity, in order A to B, C to B, B to A and B to C.</p>
+    <p>Static keeps working sites at normal power. Rules select eco below 50 Mbps and boost above 90 Mbps, adjusting thresholds in proportion to available capacity. The utility agent examines up to 27 combinations each hour and selects the lowest score. It starts in normal mode and has no future information.</p>
+    <p>Score = hourly electricity cost in pounds + unmet Mbps × penalty + 0.04 per live mode change. Penalties are 0.20 for service, 0.04 for balance and 0.006 for spending. These are illustrative decision weights. Only electricity is billed in the table. The 95% target is measured separately.</p>
+    <p>This is a model-based agent using explicit search. It does not train on data or call an AI service. Results illustrate trade-offs in a simplified network. They exclude interference, detailed propagation, switching delays and real operator measurements.</p>
+  </details>
+  <p class="discuss">Have a scenario of your own? <a href="https://calendar.app.google/G5mBLu5Wmue2BrTTA">Discuss your use case</a></p>
+</section>
+<script src="{{ '/assets/js/agent.js' | relative_url }}" defer></script>

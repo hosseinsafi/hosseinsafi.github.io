@@ -1,54 +1,31 @@
 (() => {
-  const tabs = document.querySelectorAll('.ask-tab');
-  const panels = document.querySelectorAll('.ask-panel');
-  const queryText = document.getElementById('askQueryText');
-  if (!tabs.length || !queryText) return;
+  const list = document.querySelector('.ask-tabs');
+  if (!list) return;
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  if (!tabs.length || panels.some(panel => !panel)) return;
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function typeQuery(text) {
-    return new Promise((resolve) => {
-      if (prefersReduced) {
-        queryText.textContent = text;
-        resolve();
-        return;
-      }
-      queryText.textContent = '';
-      const chars = Array.from(text);
-      let i = 0;
-      const tick = () => {
-        if (i >= chars.length) { resolve(); return; }
-        queryText.textContent += chars[i];
-        i += 1;
-        setTimeout(tick, 16 + Math.random() * 18);
-      };
-      tick();
+  function select(index) {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].hidden = !active;
     });
   }
 
-  async function activate(tab) {
-    tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-
-    const targetId = tab.getAttribute('aria-controls');
-    await typeQuery(tab.dataset.q);
-
-    panels.forEach((p) => {
-      if (p.id !== targetId) { p.hidden = true; return; }
-      p.hidden = false;
-      if (prefersReduced) return;
-      p.classList.remove('is-in');
-      void p.offsetWidth; // restart the animation each time
-      p.classList.add('is-in');
-    });
-  }
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      if (tab.getAttribute('aria-selected') === 'true') return;
-      activate(tab);
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      const n = tabs.length;
+      const targets = { ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n, Home: 0, End: n - 1 };
+      const next = targets[event.key];
+      if (typeof next !== 'number') return;
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
     });
   });
-
-  const initial = document.querySelector('.ask-tab[aria-selected="true"]') || tabs[0];
-  activate(initial);
+  select(0);
+  list.hidden = false;
 })();
