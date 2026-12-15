@@ -1,0 +1,16 @@
+---
+layout: default
+title: Simulation Lab
+permalink: /lab/
+description: Interactive telecoms simulations for satellite mobility and AI-assisted network operations.
+---
+<section class="lab">
+  <p class="eyebrow">Hossein Safi &nbsp; / &nbsp; Interactive models</p>
+  <h1>Simulation Lab</h1>
+  <p class="intro">What happens when a mobile site goes offline? Explore the same question from two perspectives, the device looking for a new connection and the network trying to serve its users.</p>
+  {% include simulations.html %}
+  <h2>Two experiments to try</h2>
+  <p><strong>01 &nbsp; Keep a session connected.</strong> Disable a serving cell. Compare make-before-break with break-before-make and watch the handover timeline. The road and orbit use different scales, so use the link budget for numerical comparisons.</p>
+  <p><strong>02 &nbsp; Test the cost of resilience.</strong> Select the site B outage. Increase traffic, then change the agent priority. Check whether more power at the remaining sites can overcome the coverage limit.</p>
+  <p class="discuss">Interested in applying these ideas to your network? <a href="https://calendar.app.google/G5mBLu5Wmue2BrTTA">Discuss your use case</a></p>
+</section>
