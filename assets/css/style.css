@@ -180,3 +180,12 @@ summary { cursor: pointer; padding-block: 14px; }
 @media(max-width:720px) {
   .work-row { grid-template-columns:1fr; gap:10px; padding:22px 0; }
 }
+
+/* Simulation Lab */
+@media (min-width: 960px) {
+  .exhibits { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 681px) and (max-width: 959px) {
+  .exhibits article:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 14px); justify-self: center; }
+}
+.exhibits article:nth-child(3) svg { background: #fbf3e6; color: #94551c; }
