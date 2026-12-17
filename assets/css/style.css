@@ -240,27 +240,24 @@ body { background: white; }
 }
 
 /* Main page: Simulation Lab as a right-to-left looping ribbon.
-   The track holds the cards twice; moving it by exactly one set (-50%) loops seamlessly. */
-.exhibits.ribbon { display: block; overflow: hidden; padding: 4px 0 8px;
+   A real horizontal scroller: touch swiping and momentum are the browser's own.
+   assets/js/ribbon.js advances it automatically and loops it (three copies of the cards).
+   Without the script it is simply a row the visitor scrolls by hand. */
+.exhibits.ribbon { display: block; overflow-x: auto; overflow-y: hidden; padding: 4px 0 8px;
+  scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.ribbon-track { display: flex; width: max-content; animation: ribbon-scroll 48s linear infinite; }
+.exhibits.ribbon::-webkit-scrollbar { display: none; }
+.ribbon-track { display: flex; width: max-content; }
 .ribbon-set { display: flex; gap: 24px; padding-right: 24px; }
 .ribbon-set article { width: 290px; flex: none; }
 .exhibits.ribbon svg { margin-bottom: 14px; }
 .exhibits.ribbon h3 { font-size: 1.4rem; margin: 6px 0 8px; }
 .exhibits.ribbon p:not(.eyebrow) { font-size: .95rem; }
 .exhibits.ribbon a { padding-top: 10px; }
-.exhibits.ribbon:hover .ribbon-track,
-.exhibits.ribbon:focus-within .ribbon-track { animation-play-state: paused; }
-@keyframes ribbon-scroll { to { transform: translateX(-50%); } }
 @media (max-width: 680px) { .ribbon-set article { width: 250px; } }
-/* No motion requested: a still row the visitor scrolls by hand. */
-@media (prefers-reduced-motion: reduce) {
-  .exhibits.ribbon { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .ribbon-track { animation: none; }
-  .ribbon-set[aria-hidden="true"] { display: none; }
-}
+/* Copies only exist to make the automatic loop seamless. */
+.exhibits.ribbon:not(.is-looping) .ribbon-set[aria-hidden="true"] { display: none; }
 .ask-tab:hover { border-color: var(--pink); }
 .ask-tab[aria-selected="true"] { border-color: var(--coral); color: var(--ink); }
 #recognition .credential { background: #a4e9ff29; }

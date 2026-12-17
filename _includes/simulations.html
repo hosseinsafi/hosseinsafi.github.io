@@ -1,8 +1,9 @@
 {%- comment -%}
   Simulation Lab cards. Default: grid (Lab page).
-  {% include simulations.html ribbon="yes" %} renders a right-to-left looping ribbon (main page).
-  The ribbon repeats the cards once so the loop is seamless; the copy is hidden from
-  screen readers and removed from the Tab order.
+  {% include simulations.html ribbon="yes" %} renders a right-to-left looping ribbon (main page),
+  driven by assets/js/ribbon.js. It is a real horizontal scroller, so touch swiping is native.
+  The cards appear three times so the loop is seamless in both directions; the two copies are
+  hidden from screen readers and removed from the Tab order.
 {%- endcomment -%}
 {%- capture cards -%}
   <article>
@@ -72,13 +73,17 @@
   </article>
 {%- endcapture -%}
 {%- if include.ribbon -%}
+{%- assign copy = cards | replace: '<a ', '<a tabindex="-1" ' -%}
 <div class="exhibits ribbon" aria-label="Simulation Lab projects">
   <div class="ribbon-track">
+    <div class="ribbon-set" aria-hidden="true">
+{{ copy }}
+    </div>
     <div class="ribbon-set">
 {{ cards }}
     </div>
     <div class="ribbon-set" aria-hidden="true">
-{{ cards | replace: '<a ', '<a tabindex="-1" ' }}
+{{ copy }}
     </div>
   </div>
 </div>
