@@ -1,4 +1,10 @@
-<div class="exhibits">
+{%- comment -%}
+  Simulation Lab cards. Default: grid (Lab page).
+  {% include simulations.html ribbon="yes" %} renders a right-to-left looping ribbon (main page).
+  The ribbon repeats the cards once so the loop is seamless; the copy is hidden from
+  screen readers and removed from the Tab order.
+{%- endcomment -%}
+{%- capture cards -%}
   <article>
     <svg viewBox="0 0 480 164" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
       <path d="M-20 116Q200 -48 510 93" stroke-dasharray="5 6"/>
@@ -64,4 +70,20 @@
     <p>An interactive guide to mobile networks from 4G to 6G. Explore coverage, beamforming and scheduling, then test a network change in a digital twin before you deploy it.</p>
     <a href="https://hsafi.com/ran-field-manual/" target="_blank" rel="noopener">Open the field manual &#8599;</a>
   </article>
+{%- endcapture -%}
+{%- if include.ribbon -%}
+<div class="exhibits ribbon" aria-label="Simulation Lab projects">
+  <div class="ribbon-track">
+    <div class="ribbon-set">
+{{ cards }}
+    </div>
+    <div class="ribbon-set" aria-hidden="true">
+{{ cards | replace: '<a ', '<a tabindex="-1" ' }}
+    </div>
+  </div>
 </div>
+{%- else -%}
+<div class="exhibits">
+{{ cards }}
+</div>
+{%- endif -%}
