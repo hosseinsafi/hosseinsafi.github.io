@@ -234,6 +234,10 @@ body { background: white; }
 .exhibits article:nth-child(2) svg path[fill="currentColor"] { fill: var(--teal); opacity: .42; }
 .exhibits article:nth-child(3) svg { background: var(--peach); color: #883f49; }
 .exhibits article:nth-child(3) svg path[opacity=".09"] { fill: var(--salmon); opacity: 1; }
+.exhibits article:nth-child(4) svg { background: var(--lilac); color: #6b3f78; }
+@media (min-width: 960px) {
+  .exhibits article:nth-child(4):last-child { grid-column: 2; }
+}
 .ask-tab:hover { border-color: var(--pink); }
 .ask-tab[aria-selected="true"] { border-color: var(--coral); color: var(--ink); }
 #recognition .credential { background: #a4e9ff29; }
