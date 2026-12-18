@@ -47,7 +47,6 @@ section + section, .site-footer { border-top: 1px solid var(--rule); }
 .hero-links { justify-content: flex-start; gap: 8px 24px; margin-top: 28px; }
 .hero-links a:first-child { background: var(--accent); color: white; border-radius: 7px; padding: 12px 20px; }
 .hero-links a:first-child:hover { background: var(--ink); text-decoration: none; }
-.hero-links a + a::after { content: " ↗"; font-weight: 400; }
 
 /* Profile and updates */
 .ask { padding-top: 0; border-top: 0; }
@@ -226,8 +225,8 @@ body { background: white; }
 .signal stop:last-child { stop-color: var(--coral); stop-opacity: .5; }
 .hero-links a:first-child { background: var(--teal); color: var(--ink); }
 .hero-links a:first-child:hover { background: var(--aqua); }
-.hero-links a:nth-child(2) { background: var(--peach); border-color: transparent; color: var(--ink); }
-.hero-links a:nth-child(2):hover { background: var(--salmon); text-decoration: none; }
+.hero-links a:nth-child(2) { background: transparent; border-color: var(--accent); color: var(--ink); }
+.hero-links a:nth-child(2):hover { background: var(--mint); text-decoration: none; }
 .exhibits svg { background: var(--sky); color: #22547a; }
 .exhibits svg path[fill="#d3ebe4"] { fill: var(--steel); }
 .exhibits article:nth-child(2) svg { background: var(--mint); color: #185e5c; }
@@ -264,3 +263,18 @@ body { background: white; }
 #recognition .credential:nth-child(2) { background: #d4f1d84d; }
 #recognition .credential:nth-child(3) { background: #f7dff666; }
 .ask-summary, #controls, .experiment tbody tr:last-child, #modes div, .site-footer { background: #a1e0dd33; }
+
+.hero .hero-links { margin-top: 34px; gap: 12px 18px; }
+.hero-links a { display: inline-flex; align-items: center; justify-content: center; gap: .4em; }
+.footer-profiles { display: inline-flex; }
+.site-nav .profile-icon, .footer-profiles .profile-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; min-height: 44px; padding: 0; color: var(--ink-soft);
+}
+.profile-icon:is(:hover,:focus-visible) svg { color: var(--accent); }
+@media (max-width: 850px) {
+  .site-nav .profile-icon { justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .hero-links a:nth-child(2) { width: 100%; }
+}
